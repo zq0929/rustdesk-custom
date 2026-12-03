@@ -1100,7 +1100,7 @@ impl RendezvousMediator {
             return Ok(());
         }
         let peer_addr_v6 = hbb_common::AddrMangle::decode(&ph.socket_addr_v6);
-        let local_proxy = use_ws() || Config::is_proxy();
+        let local_proxy = (use_ws() && !config::hybrid_ws_punch()) || Config::is_proxy();
         let relay = local_proxy || ph.force_relay;
         let mut socket_addr_v6 = Default::default();
         let meta = connection_meta(
